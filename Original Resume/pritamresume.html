@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pritam Baidya - Resume</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+
+        :root{
+            --bg-body:#f3f4f6;
+            --bg-content:#ffffff;
+            --text-primary:#374151;
+            --text-secondary:#6b7280;
+            --text-header:#1f2937;
+            --border-light:#e5e7eb;
+            --border-medium:#60a5fa;
+            --accent-blue-light:#bfdbfe;
+            --accent-blue-medium:#2563eb;
+            --accent-blue-dark:#1e40af;
+            --nav-bg:#1e3a8a;
+            --nav-hover:#bfdbfe;
+            --btn-bg:#2563eb;
+            --btn-hover-bg:#1d4ed8;
+            --shadow-primary:rgba(0,0,0,.1);
+            --shadow-secondary:rgba(0,0,0,.05);
+            --shadow-nav:rgba(0,0,0,.1);
+            --white:#ffffff;
+        }
+        body.dark-theme{
+            --bg-body:#1a202c;
+            --bg-content:#2d3748;
+            --text-primary:#e2e8f0;
+            --text-secondary:#a0aec0;
+            --text-header:#f7fafc;
+            --border-light:#4a5568;
+            --border-medium:#63b3ed;
+            --accent-blue-light:#4299e1;
+            --accent-blue-medium:#3182ce;
+            --accent-blue-dark:#2c5282;
+            --nav-bg:#1a202c;
+            --nav-hover:#a0aec0;
+            --btn-bg:#4299e1;
+            --btn-hover-bg:#3182ce;
+            --shadow-primary:rgba(0,0,0,.3);
+            --shadow-secondary:rgba(0,0,0,.2);
+            --shadow-nav:rgba(0,0,0,.2);
+        }
+        body{
+            font-family:'Inter',sans-serif;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            scroll-behavior:smooth;
+            min-height:100vh;
+            background-color:var(--bg-body);
+            padding:1rem;
+            color:var(--text-primary);
+            transition:background-color .5s ease,color .5s ease;
+        }
+        @media (min-width:640px){body{padding:2rem}}
+        @media (min-width:768px){body{padding:3rem}}
+        html{scroll-padding-top:6rem}
+        .main-content-wrapper{
+            max-width:70rem;
+            margin:auto;
+            background-color:var(--bg-content);
+            box-shadow:0 10px 15px -3px var(--shadow-primary),0 4px 6px -2px var(--shadow-secondary);
+            border-radius:.75rem;
+            padding:1.5rem;
+            transition:background-color .5s ease,box-shadow .5s ease;
+        }
+        @media (min-width:640px){.main-content-wrapper{padding:2rem}}
+        @media (min-width:1024px){.main-content-wrapper{padding:2.5rem}}
+        .header-section{
+            text-align:center;
+            margin-bottom:2.5rem;
+            padding-bottom:1.5rem;
+            border-bottom:1px solid var(--border-light);
+        }
+        .profile-image{
+            width:9rem;height:10rem;border-radius:50%;
+            margin:auto;margin-bottom:1rem;
+            object-fit:cover;
+            border:4px solid var(--border-medium);
+            box-shadow:0 4px 6px var(--shadow-primary);
+            transition:border-color .5s ease,box-shadow .5s ease;
+        }
+        .header-section h1{
+            font-size:2.25rem;font-weight:800;color:var(--text-header);
+            margin-bottom:.5rem;transition:color .5s ease;
+        }
+        @media (min-width:640px){.header-section h1{font-size:3rem}}
+        .header-section p{
+            font-size:1.25rem;color:var(--text-secondary);
+            margin-bottom:1rem;transition:color .5s ease;
+        }
+        @media (min-width:640px){.header-section p{font-size:1.5rem}}
+        .contact-info{
+            display:flex;flex-wrap:wrap;justify-content:center;
+            gap:1rem;color:var(--text-secondary);font-size:1rem;
+        }
+        @media (min-width:640px){.contact-info{font-size:1.125rem}}
+        .contact-info span{
+            display:flex;align-items:center;
+            transition:color 300ms ease;cursor:pointer;
+        }
+        .contact-info span:hover{color:var(--btn-hover-bg)}
+        .contact-info svg{
+            width:1.25rem;height:1.25rem;margin-right:.5rem;
+            color:var(--accent-blue-medium);
+            transition:color .5s ease;
+        }
+        .contact-info a{color:inherit;text-decoration:none}
+        .contact-info a:hover{text-decoration:underline}
+        .section-header{
+            font-size:1.5rem;font-weight:700;color:var(--text-header);
+            margin-bottom:1rem;border-bottom:2px solid var(--border-medium);
+            padding-bottom:.5rem;transition:color .5s ease,border-color .5s ease;
+        }
+        @media (min-width:640px){.section-header{font-size:1.875rem}}
+        section{margin-bottom:2.5rem}
+        section:last-child{margin-bottom:0}
+        .section-content{
+            color:var(--text-primary);line-height:1.625;font-size:1rem;
+        }
+        @media (min-width:640px){.section-content{font-size:1.125rem}}
+        .entry-container{margin-bottom:1.5rem}
+        .entry-container h3{
+            font-size:1.25rem;font-weight:600;color:var(--text-header);
+            transition:color .5s ease;
+        }
+        @media (min-width:640px){.entry-container h3{font-size:1.5rem}}
+        .company-university{
+            color:var(--accent-blue-medium);font-size:1.125rem;
+            transition:color .5s ease;
+        }
+        @media (min-width:640px){.company-university{font-size:1.25rem}}
+        .dates{
+            color:var(--text-secondary);font-size:1rem;
+            margin-bottom:.5rem;transition:color .5s ease;
+        }
+        @media (min-width:640px){.dates{font-size:1.125rem}}
+        .entry-container ul{
+            list-style:disc;list-style-position:inside;padding-left:1rem;
+        }
+        .skills-container{display:flex;flex-wrap:wrap;gap:.75rem}
+        .skill-tag{
+            background-color:var(--accent-blue-light);
+            color:var(--accent-blue-dark);
+            padding:.5rem 1rem;border-radius:9999px;
+            font-size:.875rem;font-weight:500;
+            cursor:pointer;
+            transition:background-color .3s ease,color .3s ease,transform .3s ease;
+            transform:scale(1);
+        }
+        @media (min-width:640px){.skill-tag{font-size:1rem}}
+        .skill-tag:hover{
+            background-color:var(--border-medium);
+            color:var(--text-header);
+            transform:scale(1.05);
+        }
+        .project-link{
+            color:var(--accent-blue-medium);font-size:1.125rem;
+            text-decoration:none;transition:color .3s ease;
+        }
+        @media (min-width:640px){.project-link{font-size:1.25rem}}
+        .project-link:hover{
+            text-decoration:underline;color:var(--nav-bg);
+        }
+        .fade-in-on-scroll{
+            opacity:0;transform:translateY(20px);
+            transition:opacity .8s ease-out,transform .8s ease-out;
+        }
+        .fade-in-on-scroll.is-visible{
+            opacity:1;transform:translateY(0);
+        }
+        .main-nav{
+            position:fixed;top:0;left:0;width:100%;
+            background-color:var(--nav-bg);
+            box-shadow:0 4px 6px -1px var(--shadow-nav),0 2px 4px -1px var(--shadow-nav);
+            z-index:50;padding:1rem;
+            transition:background-color .5s ease,box-shadow .5s ease;
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .nav-container{
+            max-width:70rem;margin:auto;
+            display:flex;flex-direction:row;justify-content:space-between;
+            align-items:center;width:100%;
+        }
+        .menu-toggle{
+            display:none;background:none;border:none;cursor:pointer;
+            padding:.5rem;z-index:51;
+        }
+        .menu-toggle svg{width:1.8rem;height:1.8rem;color:var(--white);}
+        .nav-links{
+            display:flex;flex-wrap:wrap;justify-content:center;
+            gap:1rem;font-size:1.125rem;
+        }
+        .nav-links a{
+            color:var(--white);text-decoration:none;
+            transition:color .3s ease;
+        }
+        .nav-links a:hover{
+            color:var(--white);text-decoration:underline;
+        }
+        @media (max-width:639px){
+            .nav-container{display:block;width:auto;margin:0}
+            .nav-title{margin-left:1rem}
+            .menu-toggle{display:block}
+            .nav-links{
+                position:fixed;top:0;right:-100%;width:80%;height:100vh;
+                background-color:var(--nav-bg);
+                flex-direction:column;align-items:center;
+                justify-content:flex-start;padding-top:5rem;
+                box-shadow:-5px 0 15px rgba(0,0,0,.3);
+                transition:right .3s ease-in-out;
+            }
+            .nav-links.active{right:0}
+            .nav-links a{
+                padding:1rem 0;width:100%;text-align:center;
+            }
+            .nav-links a:hover{
+                background-color:var(--btn-hover-bg);text-decoration:none;
+            }
+            .overlay{
+                display:none;position:fixed;top:0;left:0;
+                width:100%;height:100%;background-color:rgba(0,0,0,.5);
+                z-index:49;
+            }
+            .overlay.active{display:block}
+        }
+        @media (min-width:640px){
+            .menu-toggle{display:none}
+            .nav-links{
+                position:static;height:auto;width:auto;
+                background-color:transparent;flex-direction:row;
+                justify-content:center;align-items:center;
+                padding-top:0;box-shadow:none;transition:none;
+            }
+            .nav-links a{padding:0;width:auto}
+            .overlay{display:none!important}
+        }
+        .nav-title{
+            color:var(--white);font-size:1.5rem;font-weight:700;
+            margin-bottom:.5rem;transition:color .3s ease;
+            text-decoration:none;
+        }
+        @media (min-width:640px){.nav-title{margin-bottom:0}}
+        .nav-title:hover{color:var(--white)}
+        .footer-section{
+            background-color:var(--nav-bg);color:var(--white);
+            text-align:center;padding:1.5rem;margin-top:3rem;
+            border-radius:.75rem;transition:background-color .5s ease;
+        }
+        .footer-section p{font-size:1.125rem}
+        .footer-section .tech-stack{font-size:.875rem;margin-top:.5rem}
+        #backToTopBtn{
+            display:none;position:fixed;bottom:20px;right:20px;
+            z-index:99;border:none;outline:none;
+            background-color:var(--btn-bg);color:#fff;cursor:pointer;
+            padding:15px;border-radius:50%;font-size:18px;
+            box-shadow:0 4px 6px var(--shadow-primary);
+            transition:background-color .3s ease,transform .3s ease,box-shadow .5s ease;
+        }
+        #backToTopBtn:hover{
+            background-color:var(--btn-hover-bg);transform:scale(1.1);
+        }
+        #themeToggleBtn{
+            position:fixed;top:1rem;right:1rem;z-index:100;
+            background:none;border:none;cursor:pointer;
+            padding:.5rem;border-radius:50%;
+            transition:background-color .3s ease;
+        }
+        #themeToggleBtn:hover{background-color:rgba(0,0,0,.1)}
+        #themeToggleBtn svg{
+            width:1.8rem;height:1.8rem;color:var(--nav-hover);
+            transition:color .5s ease;
+        }
+        body.dark-theme #themeToggleBtn svg{color:var(--accent-blue-light)}
+        .pt-24{padding-top:6rem}
+        #downloadPdfBtn{
+            background-color:var(--accent-blue-medium);color:var(--white);
+            border:none;padding:.75rem 1.5rem;border-radius:.5rem;
+            font-size:1rem;font-weight:500;cursor:pointer;
+            transition:background-color .3s ease,transform .3s ease;
+            margin-top:1.5rem;box-shadow:0 2px 4px var(--shadow-primary);
+        }
+        #downloadPdfBtn:hover{
+            background-color:var(--btn-hover-bg);transform:translateY(-2px);
+            box-shadow:0 4px 8px var(--shadow-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="themeToggleBtn" title="Toggle theme">
+        <svg id="sunIcon" style="display: block;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h1M4 12H3m15.325 5.56L18.7 18.3c-.636.636-1.54.98-2.485.98s-1.85-.344-2.485-.98l-.78-.78a.999.999 0 010-1.414l.78-.78c.636-.636 1.54-.98 2.485-.98s1.85.344 2.485.98l.78.78a.999 0 010 1.414zm-14.65 0L5.3 18.3c-.636.636-1.54.98-2.485.98s-1.85-.344-2.485-.98l-.78-.78a.999.999 0 010-1.414l.78-.78c.636-.636 1.54-.98 2.485-.98s1.85.344 2.485.98l.78.78a.999 0 010 1.414zM12 9a3 3 0 100 6 3 3 0 000-6z" />
+</svg>
+        <svg id="moonIcon" style="display:none;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21.72 12.98a9.75 9.75 0 10-9.75 9.75c1.47 0 2.872-.36 4.124-.99a.75.75 0 00.32-1.31L16.2 19.34a.75.75 0 00-.91-.122c-1.282.636-2.673.992-4.135.992a8.25 8.25 0 118.25-8.25c0-1.47-.356-2.86-.992-4.134a.75.75 0 00.122-.91l1.698-2.662a.75.75 0 001.31.32z" />
+        </svg>
+    </button>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="#top" class="nav-title">Pritam Baidya</a>
+            <button class="menu-toggle" id="menuToggle">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#summary">Summary</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#soft-skills">Soft Skills</a>
+                <a href="#activities">Activities</a>
+                <a href="#hobbies">Hobbies</a>
+                <a href="#languages">Languages</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+    <div id="top" class="pt-24">
+        <div class="main-content-wrapper" id="resume-content">
+
+            <header class="header-section">
+                <img src="Pritam.jpg"
+                    alt="Profile Picture" class="profile-image">
+
+                <h1>Pritam Baidya</h1>
+                <p>Computer Science & Engineering Student (Class of 2025)</p>
+
+                <div class="contact-info">
+                    <span>
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <i class="fa-solid fa-phone"></i>
+                        +91 6290550917
+                    </span>
+                    <span>
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                        </svg>
+                        pritambaidya2003@gmail.com
+                    </span>
+                    <span>
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </svg>
+                        
+                        <a href="https://linkedin.com/in/baidyapritam" target="_blank"
+                            rel="noopener noreferrer">linkedin.com/in/baidyapritam</a>
+                    </span>
+                    <span>
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 0C4.477 0 0 4.477 0 10c0 4.418 2.866 8.136 6.839 9.404.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.004.07 1.532 1.03 1.532 1.03.89 1.528 2.336 1.087 2.903.832.09-.646.349-1.087.635-1.338-2.22-.253-4.555-1.11-4.555-4.945 0-1.09.39-1.984 1.03-2.682-.103-.253-.448-1.272.097-2.659 0 0 .84-.268 2.75 1.026A9.564 9.564 0 0110 4.298c.85.002 1.7.114 2.504.331 1.909-1.294 2.747-1.026 2.747-1.026.546 1.387.202 2.406.098 2.659.64.698 1.029 1.592 1.029 2.682 0 3.843-2.339 4.686-4.566 4.935.359.308.678.917.678 1.855 0 1.34-.012 2.419-.012 2.747 0 .268.18.579.688.481C17.136 18.134 20 14.418 20 10c0-5.523-4.477-10-10-10z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <a href="https://github.com/pritambaidya" target="_blank"
+                            rel="noopener noreferrer">github.com/pritambaidya</a>
+                    </span>
+                    <span style="font-size:1rem;display:flex;align-items:center;">
+                        <i class="fa-solid fa-house"></i>
+                        Howrah, West Bengal – 711202
+                    </span>
+                </div>
+
+                <button id="downloadPdfBtn" title="Download Resume as PDF">
+                    Download Resume (PDF)
+                </button>
+            </header>
+
+            <!-- Summary Section -->
+            <section id="summary">
+                <h2 class="section-header">Profile Summary</h2>
+                <p class="section-content fade-in-on-scroll">
+                    Bachelor of Technology graduate in Computer Science and Engineering (Class of 2025), eager to contribute to organizational growth while continually enhancing my own skills and experience. Quick to learn new technologies and software tools, with a strong ability to adapt and work collaboratively within teams, offering valuable support and commitment to shared goals.
+                </p>
+            </section>
+
+            <section id="education">
+                <h2 class="section-header">Education</h2>
+
+                <div class="entry-container fade-in-on-scroll">
+                    <h3 class="entry-title">B.Tech in Computer Science and Engineering</h3>
+                    <p class="company-university">Narula Institute of Technology, MAKAUT</p>
+                    <p class="dates">Oct 2021 – June 2025</p>
+                    <p class="section-content"><strong>CGPA:</strong> 8.39</p>
+                </div>
+
+                <div class="entry-container fade-in-on-scroll">
+                    <h3 class="entry-title">Higher Secondary Examination (I.S.C)</h3>
+                    <p class="company-university">Year: 2021</p>
+                    <p class="section-content"><strong>Score:</strong> 77.16 %</p>
+                </div>
+
+                <div class="entry-container fade-in-on-scroll">
+                    <h3 class="entry-title">Secondary Examination (I.C.S.E)</h3>
+                    <p class="company-university">Year: 2019</p>
+                    <p class="section-content"><strong>Score:</strong> 70.14 %</p>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h2 class="section-header">Technical Skills</h2>
+                <div class="skills-container">
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">Bootstrap</span>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2 class="section-header">Projects</h2>
+
+                <div class="entry-container fade-in-on-scroll">
+                    <h3 class="entry-title">Portfolio Website</h3>
+                    <p class="project-link-wrapper">
+                        <a href="https://github.com/pritambaidya/Portfolio-Website" target="_blank"
+                            rel="noopener noreferrer" class="project-link">GitHub Link</a>
+                    </p>
+                    <p class="section-content">
+                        Developed a responsive and visually appealing portfolio website using HTML, CSS, and JavaScript, showcasing projects and skills with an intuitive user interface, smooth animations, and optimized performance for various devices.
+                    </p>
+                </div>
+            </section>
+
+            <section id="certifications">
+                <h2 class="section-header">Certifications</h2>
+
+                <div class="entry-container fade-in-on-scroll">
+                    <h3 class="entry-title">Web Development Internship – CodeClause</h3>
+                    <p class="dates">May 2024 – June 2024</p>
+                    <p class="section-content">
+                        <a href="https://drive.google.com/file/d/1NBiK3trhxgwTDNvqXAIELGn6nN6_qlil/view" target="_blank" rel="noopener noreferrer" class="project-link">Certificate Link</a>
+                    </p>
+                    <ul class="section-content">
+                        <li>Gained hands‑on web development experience with interactive projects.</li>
+                        <li>Built practical skills in responsive web design using HTML, CSS, and CodeIgniter.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="soft-skills">
+                <h2 class="section-header">Soft Skills</h2>
+                <ul class="section-content fade-in-on-scroll">
+                    <li>Communication</li>
+                    <li>Time Management</li>
+                    <li>Leadership</li>
+                    <li>Adaptability</li>
+                </ul>
+            </section>
+
+            <section id="activities">
+                <h2 class="section-header">Co‑Curricular Activities &amp; Achievements</h2>
+                <ul class="section-content fade-in-on-scroll">
+                    <li>Best Presenter Award – Paper presentation on “Design and Implementation of Digital Attendance System Using Facial Recognition”.</li>
+                    <li>Active participant and organizer during college tech‑fest “KRITANJ”.</li>
+                </ul>
+            </section>
+
+            <section id="hobbies">
+                <h2 class="section-header">Hobbies</h2>
+                <ul class="section-content fade-in-on-scroll">
+                    <li>Exercising &amp; Cooking – Boosts creativity, discipline, and focus.</li>
+                    <li>Art &amp; Craft – Enhances innovative thinking and real‑world creativity.</li>
+                </ul>
+            </section>
+
+            <section id="languages">
+                <h2 class="section-header">Languages</h2>
+                <ul class="section-content fade-in-on-scroll">
+                    <li>English</li>
+                    <li>Hindi</li>
+                    <li>Bengali</li>
+                </ul>
+            </section>
+
+        </div>
+    </div>
+
+    <footer class="footer-section">
+        <p>&copy; <span id="current-year"></span> Pritam Baidya. All rights reserved.</p>
+        <p class="tech-stack">Built with HTML, Custom CSS &amp; JavaScript</p>
+    </footer>
+
+    <button id="backToTopBtn" title="Go to top">↑</button>
+
+    <script>
+   
+    document.addEventListener('DOMContentLoaded', () => {
+        /* ---------- UI references ---------- */
+        const elementsToAnimate = document.querySelectorAll('.fade-in-on-scroll');
+        const backToTopBtn      = document.getElementById('backToTopBtn');
+        const currentYearSpan   = document.getElementById('current-year');
+        const themeToggleBtn    = document.getElementById('themeToggleBtn');
+        const sunIcon           = document.getElementById('sunIcon');
+        const moonIcon          = document.getElementById('moonIcon');
+        const downloadPdfBtn    = document.getElementById('downloadPdfBtn');
+        const resumeContent     = document.getElementById('resume-content');
+        const mainNav           = document.querySelector('.main-nav');
+        const menuToggle        = document.getElementById('menuToggle');
+        const navLinks          = document.getElementById('navLinks');
+        const overlay           = document.getElementById('overlay');
+
+        /* ---------- Footer year ---------- */
+        currentYearSpan.textContent = new Date().getFullYear();
+
+        /* ---------- Fade‑in on scroll ---------- */
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+        }, observerOptions);
+        elementsToAnimate.forEach(el => observer.observe(el));
+
+        /* ---------- Smooth navigation ---------- */
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetEl = document.querySelector(targetId);
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    overlay.classList.remove('active');
+                }
+                if (targetEl) {
+                    const headerOffset = mainNav.offsetHeight;
+                    const elementPos   = targetEl.getBoundingClientRect().top + window.scrollY;
+                    const offsetPos    = elementPos - headerOffset - 20;
+                    window.scrollTo({ top: offsetPos, behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.onscroll = () => {
+            const show = document.body.scrollTop > 20 || document.documentElement.scrollTop > 20;
+            backToTopBtn.style.display = show ? 'block' : 'none';
+        };
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                document.body.classList.remove('dark-theme');
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+            localStorage.setItem('theme', theme);
+        }
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
+        }
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.contains('dark-theme') ? applyTheme('light') : applyTheme('dark');
+        });
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+        overlay.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        downloadPdfBtn.addEventListener('click', async () => {
+            mainNav.style.display        = 'none';
+            themeToggleBtn.style.display = 'none';
+            backToTopBtn.style.display  = 'none';
+            document.querySelector('.footer-section').style.display = 'none';
+
+            const pdfExcludes = document.querySelectorAll('.exclude-from-pdf');
+            pdfExcludes.forEach(el => el.dataset._prevDisplay = el.style.display);
+            pdfExcludes.forEach(el => el.style.display = 'none');
+
+            const btnParent = downloadPdfBtn.parentNode;
+            if (btnParent) btnParent.removeChild(downloadPdfBtn);
+
+            elementsToAnimate.forEach(el => el.classList.add('is-visible'));
+
+            const loadingOverlay = document.createElement('div');
+            loadingOverlay.style.cssText = `
+                position:fixed;top:0;left:0;width:100%;height:100%;
+                background:rgba(0,0,0,0.4);display:flex;
+                align-items:center;justify-content:center;z-index:200;
+                color:#fff;font-size:1.2rem;
+            `;
+            loadingOverlay.textContent = 'Generating PDF…';
+            document.body.appendChild(loadingOverlay);
+
+            const pdfOptions = {
+                margin:        [0.5, 0.5, 0.5, 0.5],
+                filename:      'Pritam_Baidya_Resume.pdf',
+                image:         { type: 'jpeg', quality: 0.98 },
+                html2canvas:   {
+                    scale: 2,
+                    useCORS: true,       
+                    allowTaint: true,   
+                    logging: true,
+                    letterRendering: true
+                },
+                jsPDF:         { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            try {
+                await html2pdf().set(pdfOptions).from(resumeContent).save();
+            } catch (err) {
+                console.error('❌ PDF generation failed:', err);
+                alert('Sorry, something went wrong while creating the PDF. Check the console for details.');
+            } finally {
+                mainNav.style.display        = 'flex';
+                themeToggleBtn.style.display = 'block';
+                backToTopBtn.style.display  = 'block';
+                document.querySelector('.footer-section').style.display = 'block';
+
+                pdfExcludes.forEach(el => {
+                    el.style.display = el.dataset._prevDisplay || '';
+                    delete el.dataset._prevDisplay;
+                });
+
+                if (btnParent) btnParent.appendChild(downloadPdfBtn);
+
+                elementsToAnimate.forEach(el => el.classList.remove('is-visible'));
+
+                if (loadingOverlay && loadingOverlay.parentNode) {
+                    loadingOverlay.parentNode.removeChild(loadingOverlay);
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
